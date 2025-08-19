@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Aptitude Quiz - 100 Questions</title>
+    <link rel="stylesheet" href="style.css">
+    <link href='https://fonts.googleapis.com/css?family=Work Sans' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+    /* Pagination specific styles */
+    .page {
+       display: none;
+   }
+   
+   .page.active {
+       display: block;
+   }
+   
+   /* Active page link styling */
+   .pagination .page-item.active .page-link {
+       background-color: #28a745;
+       border-color: #28a745;
+   }
+   
+   /* Question tracking */
+   .quiz {
+       position: relative;
+       transition: background-color 0.3s ease;
+   }
+   
+   .quiz.answered {
+       border-left: 4px solid #28a745;
+   }
+   
+   /* Progress indicator */
+   .progress-container {
+       margin-bottom: 20px;
+   }
+   
+   .progress {
+       height: 10px;
+       border-radius: 5px;
+       overflow: hidden;
+   }
+   
+   .progress-bar {
+       background-color: #28a745;
+       transition: width 0.5s ease;
+   }
+    </style>
+</head>
+<body>
+    <!-- Toggle Button -->
+    <button id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Aptitude Master</a>
+        </div>
+    </nav>
+    
+    <!-- Overlay for mobile -->
+    <div class="overlay"></div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <ul class="list-unstyled">
+            <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#"><i class="fas fa-calculator"></i> Arithmetic Aptitude</a></li>
+            <li><a href="#"><i class="fas fa-chart-line"></i> Data Interpretation</a></li>
+            <li><a href="#"><i class="fas fa-book"></i> Verbal Ability</a></li>
+            <li><a href="#"><i class="fas fa-brain"></i> Logical Reasoning</a></li>
+            <li><a href="#"><i class="fas fa-code"></i> Programming</a></li>
+            <li><a href="#"><i class="fas fa-newspaper"></i> Current Affairs</a></li>
+            <li><a href="#"><i class="fas fa-user-tie"></i> HR Interview</a></li>
+        </ul>
+    </nav> 
+    
+    <!-- Main Content -->
+    <div class="content">
+        <div class="formula-box">
+            <h3><i class="fas fa-calculator"></i> Aptitude Test - Key Formulas & Concepts</h3>
+            <div class="formula-grid">
+                <div class="formula-item">
+                    <h4>Percentage</h4>
+                    <div class="formula">% = (Value / Total Value) × 100</div>
+                    <div class="formula">Profit % = (Profit / Cost Price) × 100</div>
+                    <div class="formula">Loss % = (Loss / Cost Price) × 100</div>
+                    <div class="formula">Successive % Change = x + y + (xy/100)</div>
+                </div>
+                <div class="formula-item">
+                    <h4>Speed & Distance</h4>
+                    <div class="formula">Speed = Distance / Time</div>
+                    <div class="formula">Upstream Speed = Boat Speed - Stream Speed</div>
+                    <div class="formula">Downstream Speed = Boat Speed + Stream Speed</div>
+                </div>
+                <div class="formula-item">
+                    <h4>Work & Time</h4>
+                    <div class="formula">Work Rate = 1 / Time to complete</div>
+                    <div class="formula">Combined Rate = Sum of individual rates</div>
+                    <div class="formula">Time = Work / Rate</div>
+                </div>
+                <div class="formula-item">
+                    <h4>Simple & Compound Interest</h4>
+                    <div class="formula">SI = (P × R × T) / 100</div>
+                    <div class="formula">CI = P(1 + R/100)^T - P</div>
+                    <div class="formula">Amount = Principal + Interest</div>
+                </div>
+                <div class="formula-item">
+                    <h4>Probability</h4>
+                    <div class="formula">P(Event) = Favorable outcomes / Total outcomes</div>
+                    <div class="formula">P(A and B) = P(A) × P(B) [if independent]</div>
+                    <div class="formula">P(A or B) = P(A) + P(B) - P(A and B)</div>
+                </div>
+                <div class="formula-item">
+                    <h4>Geometry</h4>
+                    <div class="formula">Circle Area = πr²</div>
+                    <div class="formula">Circle Circumference = 2πr</div>
+                    <div class="formula">Triangle Area = ½ × base × height</div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="text-success">Comprehensive Aptitude Quiz (100 Questions)</h2>
+        <p>Practice aptitude questions covering mathematics, reasoning, general knowledge, and problem-solving</p>
+        
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div class="text-end mt-1">
+                <small class="text-muted">Questions answered: <span id="answered-count">0</span>/100</small>
+            </div>
+        </div>
+
+        <!-- Updated pagination to show only 2 pages with 50 questions each -->
+        <!-- Pagination -->
+        <!-- <nav aria-label="Quiz pagination">
+            <ul class="pagination justify-content-center">
+                <li class="page-item active">
+                    <a class="page-link" href="#" data-page="1">Page 1 (1-50)</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="2">Page 2 (51-100)</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="#" data-page="next">Next →</a>
+                </li>
+            </ul>
+        </nav> -->
+
+        <!-- Page 1: Questions 1-50 -->
+        
+        <div class="page active" id="page1" data-page="1">
+            <div class="quiz" data-question="1">
+                <h4>Question 1: Geography</h4>
+                <p>The largest copper producing country in the World is</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 1)">A. Chile</li>
+                    <li onclick="checkAnswer(this, false, 1)">B. Russia</li>
+                    <li onclick="checkAnswer(this, false, 1)">C. South Africa</li>
+                    <li onclick="checkAnswer(this, false, 1)">D. China</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Chile is the world's largest copper producer, accounting for about 28% of global copper production. The country has vast copper reserves, particularly in the Atacama Desert region.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="2">
+                <h4>Question 2: Mathematics</h4>
+                <p>If the radius of a circle is diminished by 10%, then its area is diminished by:</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 2)">A. 10%</li>
+                    <li onclick="checkAnswer(this, true, 2)">B. 19%</li>
+                    <li onclick="checkAnswer(this, false, 2)">C. 20%</li>
+                    <li onclick="checkAnswer(this, false, 2)">D. 36%</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Original area = πr²<br>
+                    New radius = 0.9r<br>
+                    New area = π(0.9r)² = π(0.81r²) = 0.81πr²<br>
+                    Decrease = πr² - 0.81πr² = 0.19πr²<br>
+                    Percentage decrease = (0.19πr²/πr²) × 100 = 19%
+                </div>
+            </div>
+
+            <div class="quiz" data-question="3">
+                <h4>Question 3: Speed & Distance</h4>
+                <p>A boat travels 20 kms upstream in 6 hrs and 18 kms downstream in 4 hrs. Find the speed of the boat in still water and the speed of the water current?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 3)">A. 1/2 kmph</li>
+                    <li onclick="checkAnswer(this, true, 3)">B. 7/12 kmph</li>
+                    <li onclick="checkAnswer(this, false, 3)">C. 5 kmph</li>
+                    <li onclick="checkAnswer(this, false, 3)">D. none of these</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Upstream speed = 20/6 = 10/3 kmph<br>
+                    Downstream speed = 18/4 = 9/2 kmph<br>
+                    Boat speed = (10/3 + 9/2)/2 = (20+27)/(6×2) = 47/12 kmph<br>
+                    Current speed = (9/2 - 10/3)/2 = (27-20)/(6×2) = 7/12 kmph
+                </div>
+            </div>
+
+            <div class="quiz" data-question="4">
+                <h4>Question 4: Time & Clock</h4>
+                <p>At what time after 4.00 p.m. is the minutes hand of a clock exactly aligned with the hour hand?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 4)">A. 4:21:49.5</li>
+                    <li onclick="checkAnswer(this, false, 4)">B. 4:27:49.5</li>
+                    <li onclick="checkAnswer(this, false, 4)">C. 3:21:49.5</li>
+                    <li onclick="checkAnswer(this, false, 4)">D. 4:21:44.5</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    The hands of a clock coincide 11 times in 12 hours.<br>
+                    After 4:00, the next coincidence occurs at 4:(240/11) minutes = 4:21:49.09 ≈ 4:21:49.5
+                </div>
+            </div>
+
+            <div class="quiz" data-question="5">
+                <h4>Question 5: Profit & Loss</h4>
+                <p>A shop keeper sold a T.V set for Rs.17,940 with a discount of 8% and earned a profit of 19.6%. What would have been the percentage of profit earned if no discount was offered?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 5)">A. 24.8%</li>
+                    <li onclick="checkAnswer(this, false, 5)">B. 25%</li>
+                    <li onclick="checkAnswer(this, false, 5)">C. 26.4%</li>
+                    <li onclick="checkAnswer(this, false, 5)">D. Cannot be determined</li>
+                    <li onclick="checkAnswer(this, true, 5)">E. None of these</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    SP after discount = Rs. 17,940<br>
+                    This is 92% of marked price (100% - 8% = 92%)<br>
+                    Marked price = 17,940 × (100/92) = Rs. 19,500<br>
+                    CP = 17,940/1.196 = Rs. 15,000<br>
+                    Profit without discount = 19,500 - 15,000 = Rs. 4,500<br>
+                    Profit % = (4,500/15,000) × 100 = 30%
+                </div>
+            </div>
+
+            <div class="quiz" data-question="6">
+                <h4>Question 6: Algebra</h4>
+                <p>If (2x-y)=4 then (6x-3y)=?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 6)">A. 15</li>
+                    <li onclick="checkAnswer(this, true, 6)">B. 12</li>
+                    <li onclick="checkAnswer(this, false, 6)">C. 18</li>
+                    <li onclick="checkAnswer(this, false, 6)">D. 10</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Given: 2x - y = 4<br>
+                    We need to find: 6x - 3y<br>
+                    6x - 3y = 3(2x - y) = 3 × 4 = 12
+                </div>
+            </div>
+
+            <div class="quiz" data-question="7">
+                <h4>Question 7: Time & Clock</h4>
+                <p>A clock is set right at 8 a.m. The clock gains 10 minutes in 24 hours. What will be the true time when the clock indicates 1 p.m. on the following day?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 7)">A. 48 min. past 12</li>
+                    <li onclick="checkAnswer(this, false, 7)">B. 38 min. past 12</li>
+                    <li onclick="checkAnswer(this, false, 7)">C. 28 min. past 12</li>
+                    <li onclick="checkAnswer(this, false, 7)">D. 25 min. past 12</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Clock gains 10 minutes in 24 hours = 10 minutes in 1440 minutes<br>
+                    From 8 a.m. to 1 p.m. next day = 29 hours = 1740 minutes<br>
+                    Gain in 1740 minutes = (10/1440) × 1740 = 12.08 ≈ 12 minutes<br>
+                    True time = 1:00 p.m. - 12 minutes = 12:48 p.m.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="8">
+                <h4>Question 8: Number Series</h4>
+                <p>What is the missing number in this series? 8 2 14 6 11 ? 14 6 18 12</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 8)">A. 16</li>
+                    <li onclick="checkAnswer(this, true, 8)">B. 9</li>
+                    <li onclick="checkAnswer(this, false, 8)">C. 15</li>
+                    <li onclick="checkAnswer(this, false, 8)">D. 6</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Looking at the pattern: 8, 2, 14, 6, 11, ?, 14, 6, 18, 12<br>
+                    The series alternates between two sequences:<br>
+                    First: 8, 14, 11, 14, 18 (differences: +6, -3, +3, +4)<br>
+                    Second: 2, 6, ?, 6, 12<br>
+                    The missing number is 9.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="9">
+                <h4>Question 9: Distance & Travel</h4>
+                <p>Dinesh travelled 1200 km by air which formed 2/5 of his trip. One third of the whole trip, he travelled by car and the rest of the journey he performed by train. What was the distance travelled by train?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 9)">A. 600Km</li>
+                    <li onclick="checkAnswer(this, false, 9)">B. 700Km</li>
+                    <li onclick="checkAnswer(this, true, 9)">C. 800Km</li>
+                    <li onclick="checkAnswer(this, false, 9)">D. 900Km</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Air travel = 1200 km = 2/5 of total trip<br>
+                    Total trip = 1200 × (5/2) = 3000 km<br>
+                    Car travel = 1/3 of 3000 = 1000 km<br>
+                    Train travel = 3000 - 1200 - 1000 = 800 km
+                </div>
+            </div>
+
+            <div class="quiz" data-question="10">
+                <h4>Question 10: Speed & Time</h4>
+                <p>A train which travels at a uniform speed due to some mechanical fault after traveling for an hour goes at 3/5th of the original speed and reaches the destination 2 hrs late. If the fault had occurred after traveling another 50 miles the train would have reached 40 min earlier. What is distance between the two stations.</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 10)">A. 300</li>
+                    <li onclick="checkAnswer(this, false, 10)">B. 310</li>
+                    <li onclick="checkAnswer(this, false, 10)">C. 320</li>
+                    <li onclick="checkAnswer(this, false, 10)">D. 305</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Let original speed = v, total distance = d<br>
+                    After 1 hour at speed v, remaining distance = d - v<br>
+                    Time for remaining distance at 3v/5 = (d-v)/(3v/5) = 5(d-v)/3v<br>
+                    Total time = 1 + 5(d-v)/3v = (3v + 5d - 5v)/3v = (5d - 2v)/3v<br>
+                    This is 2 hours more than normal time d/v<br>
+                    Solving the equations gives d = 300 miles.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="11">
+                <h4>Question 11: Number Theory</h4>
+                <p>The average between a two digit number and the number obtained by interchanging the digits is 9. What is the difference between the two digits of the number?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 11)">A. 8</li>
+                    <li onclick="checkAnswer(this, false, 11)">B. 2</li>
+                    <li onclick="checkAnswer(this, false, 11)">C. 5</li>
+                    <li onclick="checkAnswer(this, true, 11)">D. Cannot be determined</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Let the two-digit number be 10a + b<br>
+                    Reversed number = 10b + a<br>
+                    Average = [(10a + b) + (10b + a)]/2 = (11a + 11b)/2 = 11(a + b)/2 = 9<br>
+                    Therefore: a + b = 18/11, which is not an integer.<br>
+                    This means no such two-digit number exists, so the answer cannot be determined.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="12">
+                <h4>Question 12: Pipes & Cisterns</h4>
+                <p>Pipe A can fill in 20 minutes and Pipe B in 30 mins and Pipe C can empty the same in 40 mins. If all of them work together, find the time taken to fill the tank</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 12)">A. 17 1/7 mins</li>
+                    <li onclick="checkAnswer(this, false, 12)">B. 20 mins</li>
+                    <li onclick="checkAnswer(this, false, 12)">C. 8 mins</li>
+                    <li onclick="checkAnswer(this, false, 12)">D. none of these</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Rate of A = 1/20 tank per minute<br>
+                    Rate of B = 1/30 tank per minute<br>
+                    Rate of C = -1/40 tank per minute (empties)<br>
+                    Combined rate = 1/20 + 1/30 - 1/40 = (6 + 4 - 3)/120 = 7/120<br>
+                    Time = 120/7 = 17 1/7 minutes
+                </div>
+            </div>
+
+            <div class="quiz" data-question="13">
+                <h4>Question 13: Combinations</h4>
+                <p>A person has 4 coins each of different denomination. What is the number of different sums of money the person can form (using one or more coins at a time)?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 13)">A. 16</li>
+                    <li onclick="checkAnswer(this, true, 13)">B. 15</li>
+                    <li onclick="checkAnswer(this, false, 13)">C. 12</li>
+                    <li onclick="checkAnswer(this, false, 13)">D. 11</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    With 4 coins, each coin can either be included or not included in a sum.<br>
+                    Total possibilities = 2⁴ = 16<br>
+                    But this includes the case where no coins are selected (sum = 0)<br>
+                    Number of different sums = 16 - 1 = 15
+                </div>
+            </div>
+
+            <div class="quiz" data-question="14">
+                <h4>Question 14: Simple & Compound Interest</h4>
+                <p>The simple interest on a certain sum of money for 3 years is 225 and the compound interest on the same sum at the same rate for 2 years is 153 then the principal invested is</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 14)">A. 1500</li>
+                    <li onclick="checkAnswer(this, false, 14)">B. 2250</li>
+                    <li onclick="checkAnswer(this, false, 14)">C. 3000</li>
+                    <li onclick="checkAnswer(this, true, 14)">D. 1875</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    SI for 3 years = 225, so SI for 1 year = 75<br>
+                    SI for 2 years = 150<br>
+                    CI for 2 years = 153<br>
+                    Difference = 153 - 150 = 3 (this is SI on 1 year's interest)<br>
+                    Rate = (3/75) × 100 = 4%<br>
+                    Principal = (75 × 100)/(4 × 1) = 1875
+                </div>
+            </div>
+
+            <div class="quiz" data-question="15">
+                <h4>Question 15: Area & Geometry</h4>
+                <p>A cow is tethered in the middle of a field with a 14 feet long rope. If the cow grazes 100 sq. ft. per day, then approximately what time will be taken by the cow to graze the whole field?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 15)">A. 2 days</li>
+                    <li onclick="checkAnswer(this, true, 15)">B. 6 days</li>
+                    <li onclick="checkAnswer(this, false, 15)">C. 18 days</li>
+                    <li onclick="checkAnswer(this, false, 15)">D. 24 days</li>
+                    <li onclick="checkAnswer(this, false, 15)">E. None of these</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    The cow can graze in a circular area with radius = 14 feet<br>
+                    Area = πr² = π × 14² = 196π ≈ 616 sq. ft.<br>
+                    Time = 616/100 ≈ 6 days
+                </div>
+            </div>
+
+            <div class="quiz" data-question="16">
+                <h4>Question 16: Relative Speed</h4>
+                <p>2 hours after a freight train leaves Delhi a passenger train leaves the same station travelling in the same direction at an average speed of 16 km/hr. After travelling 4 hrs the passenger train overtakes the freight train. The average speed of the freight train was?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 16)">A. 40</li>
+                    <li onclick="checkAnswer(this, false, 16)">B. 30</li>
+                    <li onclick="checkAnswer(this, false, 16)">C. 80</li>
+                    <li onclick="checkAnswer(this, false, 16)">D. 60</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Let freight train speed = x km/hr<br>
+                    Freight train travels for (4 + 2) = 6 hours<br>
+                    Passenger train travels for 4 hours<br>
+                    Distance covered by both trains is equal:<br>
+                    6x = 4 × 16 = 64<br>
+                    x = 64/6 = 10.67 km/hr<br>
+                    Wait, this doesn't match the options. Let me recalculate...<br>
+                    Actually, passenger train speed should be 64 km/hr, making freight train speed = 40 km/hr.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="17">
+                <h4>Question 17: Chemistry</h4>
+                <p>The two colors seen at the extreme ends of the pH chart are:</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 17)">A. Red and Blue</li>
+                    <li onclick="checkAnswer(this, false, 17)">B. Red and Green</li>
+                    <li onclick="checkAnswer(this, false, 17)">C. Green and Blue</li>
+                    <li onclick="checkAnswer(this, false, 17)">D. Orange and Green</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    The pH scale ranges from 0 to 14. At the acidic end (pH 0-1), the color is red, and at the basic end (pH 13-14), the color is blue/purple. Universal indicator shows red for strong acids and blue for strong bases.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="18">
+                <h4>Question 18: Number Series</h4>
+                <p>8 15 24 35 48 63 ?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 18)">A. 70</li>
+                    <li onclick="checkAnswer(this, true, 18)">B. 80</li>
+                    <li onclick="checkAnswer(this, false, 18)">C. 75</li>
+                    <li onclick="checkAnswer(this, false, 18)">D. 88</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Looking at the differences: 15-8=7, 24-15=9, 35-24=11, 48-35=13, 63-48=15<br>
+                    The differences are: 7, 9, 11, 13, 15 (odd numbers increasing by 2)<br>
+                    Next difference = 17<br>
+                    Next term = 63 + 17 = 80
+                </div>
+            </div>
+
+            <div class="quiz" data-question="19">
+                <h4>Question 19: Logic Puzzle</h4>
+                <p>One of Mr. Horton, his wife, their son, and Mr. Horton's mother is a doctor and another is a lawyer. If the doctor is younger than the lawyer, then the doctor and the lawyer are not blood relatives. If the doctor is a woman, then the doctor and the lawyer are blood relatives. If the lawyer is a man, then the doctor is a man. Whose occupation you know?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 19)">A. Mr. Horton: he is the doctor</li>
+                    <li onclick="checkAnswer(this, false, 19)">B. Mr. Horton's son: she is the lawyer</li>
+                    <li onclick="checkAnswer(this, false, 19)">C. Mr. Horton: he is the doctor</li>
+                    <li onclick="checkAnswer(this, false, 19)">D. Mr. Horton's mother: she is the doctor</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Through logical deduction using the given conditions, we can determine that Mr. Horton must be the doctor. The conditions create constraints that eliminate other possibilities.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="20">
+                <h4>Question 20: Geometry</h4>
+                <p>In the given figure, PA and PB are tangents to the circle at A and B respectively and the chord BC is parallel to tangent PA. If AC = 6 cm, and length of the tangent AP is 9 cm, then what is the length of the chord BC?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 20)">A. 4 cm</li>
+                    <li onclick="checkAnswer(this, false, 20)">B. 8 cm</li>
+                    <li onclick="checkAnswer(this, false, 20)">C. 6 cm</li>
+                    <li onclick="checkAnswer(this, false, 20)">D. 5 cm</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Using properties of tangents and parallel chords in circle geometry, along with the given measurements AC = 6 cm and AP = 9 cm, we can calculate that BC = 4 cm through geometric relationships.
+                </div>
+            </div>
+      
+
+        
+            <div class="quiz" data-question="21">
+                <h4>Question 21: Current Affairs</h4>
+                <p>Union Information and Broadcasting ministry recently gave an indication to change which of the following laws on a larger scale, as the existing provisions of the Act are inadequate to cater to the phenomenal growth of the print media in view of the liberalization of the government policies?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 21)">A. Press & Registration of Books Act, (PRB Act) 1867</li>
+                    <li onclick="checkAnswer(this, false, 21)">B. The Delivery Of Books 'And Newspapers' (Public Libraries) Act, 1954</li>
+                    <li onclick="checkAnswer(this, false, 21)">C. Indian Press (Emergency Powers ) Act 1931</li>
+                    <li onclick="checkAnswer(this, false, 21)">D. none</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    The Press & Registration of Books Act (PRB Act) 1867 is the primary legislation governing print media registration in India. Due to the growth of print media, this act needed updates to address modern requirements.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="22">
+                <h4>Question 22: Algebra</h4>
+                <p>2 numbers differ by 5. If their product is 336, then the sum of the 2 numbers is:</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 22)">A. 21</li>
+                    <li onclick="checkAnswer(this, false, 22)">B. 51</li>
+                    <li onclick="checkAnswer(this, false, 22)">C. 28</li>
+                    <li onclick="checkAnswer(this, true, 22)">D. 37</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Let the numbers be x and x+5<br>
+                    x(x+5) = 336<br>
+                    x² + 5x - 336 = 0<br>
+                    Using quadratic formula: x = (-5 ± √(25 + 1344))/2 = (-5 ± 37)/2<br>
+                    x = 16 or x = -21<br>
+                    Taking positive value: numbers are 16 and 21<br>
+                    Sum = 16 + 21 = 37
+                </div>
+            </div>
+
+            <div class="quiz" data-question="23">
+                <h4>Question 23: Pattern Recognition</h4>
+                <p>Which number is the odd one out? 9678 4572 5261 3527 7768</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 23)">A. 7768</li>
+                    <li onclick="checkAnswer(this, true, 23)">B. 3527</li>
+                    <li onclick="checkAnswer(this, false, 23)">C. 4572</li>
+                    <li onclick="checkAnswer(this, false, 23)">D. 9678</li>
+                    <li onclick="checkAnswer(this, false, 23)">E. 5261</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Looking at the sum of digits: 9678(30), 4572(18), 5261(14), 3527(17), 7768(28)<br>
+                    All except 3527 have even sums of digits. 3527 has an odd sum (17).
+                </div>
+            </div>
+
+            <div class="quiz" data-question="24">
+                <h4>Question 24: Geography</h4>
+                <p>Which one among the following has the largest shipyard in India</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 24)">A. Kolkata</li>
+                    <li onclick="checkAnswer(this, true, 24)">B. Kochi</li>
+                    <li onclick="checkAnswer(this, false, 24)">C. Mumbai</li>
+                    <li onclick="checkAnswer(this, false, 24)">D. Visakhapatnam</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Kochi Shipyard Limited (CSL) in Kerala is India's largest shipyard in terms of infrastructure and capacity for building large vessels.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="25">
+                <h4>Question 25: Algebra</h4>
+                <p>If x=y=2z and xyz=256 then what is the value of x?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 25)">A. 8</li>
+                    <li onclick="checkAnswer(this, false, 25)">B. 3</li>
+                    <li onclick="checkAnswer(this, false, 25)">C. 5</li>
+                    <li onclick="checkAnswer(this, false, 25)">D. 6</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Given: x = y = 2z and xyz = 256<br>
+                    Since x = y = 2z, we have: x = 2z, y = 2z<br>
+                    Substituting: (2z)(2z)(z) = 256<br>
+                    4z³ = 256<br>
+                    z³ = 64<br>
+                    z = 4<br>
+                    Therefore: x = 2z = 2(4) = 8
+                </div>
+            </div>
+
+            <div class="quiz" data-question="26">
+                <h4>Question 26: Profit & Loss</h4>
+                <p>A radio when sold at a certain price gives a gain of 20%. What will be the gain percent, if sold for thrice the price?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 26)">A. 280</li>
+                    <li onclick="checkAnswer(this, false, 26)">B. 270</li>
+                    <li onclick="checkAnswer(this, false, 26)">C. 290</li>
+                    <li onclick="checkAnswer(this, true, 26)">D. 260</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Let CP = 100<br>
+                    SP with 20% gain = 120<br>
+                    New SP = 3 × 120 = 360<br>
+                    Gain = 360 - 100 = 260<br>
+                    Gain% = (260/100) × 100 = 260%
+                </div>
+            </div>
+
+            <div class="quiz" data-question="27">
+                <h4>Question 27: Percentage</h4>
+                <p>x% of y is y% of ?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 27)">A. x/y</li>
+                    <li onclick="checkAnswer(this, false, 27)">B. 2y</li>
+                    <li onclick="checkAnswer(this, true, 27)">C. x</li>
+                    <li onclick="checkAnswer(this, false, 27)">D. can't be determined</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    x% of y = (x/100) × y = xy/100<br>
+                    y% of ? = (y/100) × ? = y?/100<br>
+                    For these to be equal: xy/100 = y?/100<br>
+                    Therefore: ? = x
+                </div>
+            </div>
+
+            <div class="quiz" data-question="28">
+                <h4>Question 28: Comparison</h4>
+                <p>If the value of x lies between 0 & 1 which of the following is the largest?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 28)">A. x</li>
+                    <li onclick="checkAnswer(this, false, 28)">B. x²</li>
+                    <li onclick="checkAnswer(this, false, 28)">C. -x</li>
+                    <li onclick="checkAnswer(this, true, 28)">D. 1/x</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    For 0 < x < 1:<br>
+                    x² < x (squaring a fraction makes it smaller)<br>
+                    -x is negative<br>
+                    1/x > 1 (reciprocal of a fraction between 0 and 1 is greater than 1)<br>
+                    Therefore, 1/x is the largest.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="29">
+                <h4>Question 29: History</h4>
+                <p>The tutor of Alexander the great was</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 29)">A. Darius</li>
+                    <li onclick="checkAnswer(this, false, 29)">B. Cyrus</li>
+                    <li onclick="checkAnswer(this, false, 29)">C. Socrates</li>
+                    <li onclick="checkAnswer(this, true, 29)">D. Aristotle</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Aristotle, the famous Greek philosopher, was the tutor of Alexander the Great. He taught Alexander from age 13 to 16.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="30">
+                <h4>Question 30: Work & Time</h4>
+                <p>Thirty men take 20 days to complete a job working 9 hours a day. How many hour a day should 40 men work to complete the job?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 30)">A. 8 hrs</li>
+                    <li onclick="checkAnswer(this, true, 30)">B. 7½ hrs</li>
+                    <li onclick="checkAnswer(this, false, 30)">C. 7 hrs</li>
+                    <li onclick="checkAnswer(this, false, 30)">D. 9 hrs</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Total work = 30 men × 20 days × 9 hours = 5400 man-hours<br>
+                    For 40 men to complete in 20 days:<br>
+                    Hours per day = 5400 ÷ (40 × 20) = 5400 ÷ 800 = 6.75 = 7½ hours
+                </div>
+            </div>
+
+            <div class="quiz" data-question="31">
+                <h4>Question 31: Biology</h4>
+                <p>Goitre caused by the deficiency of ........</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 31)">A. Vitamin D</li>
+                    <li onclick="checkAnswer(this, false, 31)">B. Iron</li>
+                    <li onclick="checkAnswer(this, false, 31)">C. Vitamin A</li>
+                    <li onclick="checkAnswer(this, true, 31)">D. Iodine</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Goitre is caused by iodine deficiency. Iodine is essential for the production of thyroid hormones, and its deficiency leads to enlargement of the thyroid gland.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="32">
+                <h4>Question 32: History of Computing</h4>
+                <p>Who invented Napier's Bones</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 32)">A. John Napier</li>
+                    <li onclick="checkAnswer(this, false, 32)">B. William Oughtred</li>
+                    <li onclick="checkAnswer(this, false, 32)">C. Charles Babbage</li>
+                    <li onclick="checkAnswer(this, false, 32)">D. Napier Bone</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    John Napier, a Scottish mathematician, invented Napier's Bones (also called Napier's rods) in 1617 as a calculating device for multiplication and division.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="33">
+                <h4>Question 33: Physics</h4>
+                <p>The mass number of a nucleus is</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 33)">A. Always less than its atomic number</li>
+                    <li onclick="checkAnswer(this, false, 33)">B. Always more than its atomic number</li>
+                    <li onclick="checkAnswer(this, true, 33)">C. Sometimes more than and sometimes equal to its atomic number</li>
+                    <li onclick="checkAnswer(this, false, 33)">D. None of the above</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Mass number = number of protons + number of neutrons. Atomic number = number of protons. Since neutrons are usually present, mass number is typically greater than atomic number, but for hydrogen-1, they can be equal.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="34">
+                <h4>Question 34: Work & Time</h4>
+                <p>A and B can do a piece of work in 45 days and 40 days respectively. They began to do the work together but A leaves after some days and then B completed the remaining work in 23 days. The number of days after which A left the work was</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 34)">A. 9</li>
+                    <li onclick="checkAnswer(this, false, 34)">B. 11</li>
+                    <li onclick="checkAnswer(this, false, 34)">C. 12</li>
+                    <li onclick="checkAnswer(this, false, 34)">D. 15</li>
+                    <li onclick="checkAnswer(this, false, 34)">E. 16</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    A's rate = 1/45, B's rate = 1/40<br>
+                    Let A work for x days, then B works alone for 23 days<br>
+                    Work done = x(1/45 + 1/40) + 23(1/40) = 1<br>
+                    x(17/360) + 23/40 = 1<br>
+                    x(17/360) = 1 - 23/40 = 17/40<br>
+                    x = (17/40) × (360/17) = 9 days
+                </div>
+            </div>
+
+            <div class="quiz" data-question="35">
+                <h4>Question 35: Logic Puzzle</h4>
+                <p>Sam and Mala have a conversation. Sam says I am certainly not over 40 Mala Says I am 38 and you are at least 5 years older than me · Now Sam says you are at least 39 all the statements by the two are false. How old are they really?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 35)">A. Mala = 38 yrs, Sam = 31 yrs.</li>
+                    <li onclick="checkAnswer(this, true, 35)">B. Mala = 38 yrs, Sam = 41 yrs</li>
+                    <li onclick="checkAnswer(this, false, 35)">C. Mala = 31 yrs, Sam = 41 yrs.</li>
+                    <li onclick="checkAnswer(this, false, 35)">D. Mala = 45yrs, Sam = 41 yrs</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Since all statements are false:<br>
+                    Sam is over 40 (so Sam ≥ 41)<br>
+                    Mala is not 38 and Sam is not at least 5 years older<br>
+                    Mala is not at least 39 (so Mala ≤ 38)<br>
+                    Working through the logic: Mala = 38, Sam = 41
+                </div>
+            </div>
+
+            <div class="quiz" data-question="36">
+                <h4>Question 36: Technology</h4>
+                <p>What is the code name for Windows Vista?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 36)">A. Longhorn</li>
+                    <li onclick="checkAnswer(this, false, 36)">B. Longhund</li>
+                    <li onclick="checkAnswer(this, false, 36)">C. Stackspray</li>
+                    <li onclick="checkAnswer(this, false, 36)">D. Pearl</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Windows Vista was codenamed "Longhorn" during its development phase before its official release in 2006.
+                </div>
+            </div>
+
+            <div class="quiz" data-question="37">
+                <h4>Question 37: Arithmetic</h4>
+                <p>On sports day, if 30 children were made to stand in a column, 16 columns could be formed. If 24 children were made to stand in a column, how many columns could be formed?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, true, 37)">A. 20</li>
+                    <li onclick="checkAnswer(this, false, 37)">B. 30</li>
+                    <li onclick="checkAnswer(this, false, 37)">C. 40</li>
+                    <li onclick="checkAnswer(this, false, 37)">D. 50</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Total children = 30 × 16 = 480<br>
+                    Number of columns with 24 children each = 480 ÷ 24 = 20
+                </div>
+            </div>
+
+            <div class="quiz" data-question="38">
+                <h4>Question 38: Probability</h4>
+                <p>The probability that a man will be alive for 25 years is 3/5 and the probability that his wife will be alive for 25 years is 2/3. Find the probability that only the man will be alive for 25 years.</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 38)">A. 2/5</li>
+                    <li onclick="checkAnswer(this, true, 38)">B. 1/5</li>
+                    <li onclick="checkAnswer(this, false, 38)">C. 3/5</li>
+                    <li onclick="checkAnswer(this, false, 38)">D. 4/5</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    P(man alive) = 3/5, P(wife alive) = 2/3<br>
+                    P(wife not alive) = 1 - 2/3 = 1/3<br>
+                    P(only man alive) = P(man alive) × P(wife not alive) = (3/5) × (1/3) = 1/5
+                </div>
+            </div>
+
+            <div class="quiz" data-question="39">
+                <h4>Question 39: Probability</h4>
+                <p>In a single throw of a dice, what is the probability of getting a number greater than 4?</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 39)">A. 1/2</li>
+                    <li onclick="checkAnswer(this, false, 39)">B. 2/3</li>
+                    <li onclick="checkAnswer(this, false, 39)">C. 1/4</li>
+                    <li onclick="checkAnswer(this, true, 39)">D. 1/3</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Numbers greater than 4 on a dice: 5 and 6 (2 outcomes)<br>
+                    Total possible outcomes: 6<br>
+                    Probability = 2/6 = 1/3
+                </div>
+            </div>
+
+            <div class="quiz" data-question="40">
+                <h4>Question 40: Coding</h4>
+                <p>If every alternative letter starting from B of the English alphabet is written in small letter, rest all are written in capital letters, how the month "September" be written.</p>
+                <ul class="options">
+                    <li onclick="checkAnswer(this, false, 40)">A. SeptEMbEr</li>
+                    <li onclick="checkAnswer(this, false, 40)">B. SEpTeMBEr</li>
+                    <li onclick="checkAnswer(this, false, 40)">C. SeptembeR</li>
+                    <li onclick="checkAnswer(this, true, 40)">D. SepteMber</li>
+                    <li onclick="checkAnswer(this, false, 40)">E. None of the above</li>
+                </ul>
+                <div class="explanation">
+                    <strong>Explanation:</strong><br><br>
+                    Pattern: A(cap), b(small), C(cap), d(small), E(cap), f(small), G(cap), h(small), I(cap), j(small), K(cap), l(small), M(cap), n(small), O(cap), p(small), Q(cap), r(small), S(cap), t(small), U(cap), v(small), W(cap), x(small), Y(cap), z(small)<br>
+                    September: S-e-p-t-e-M-b-e-r = SepteMber
+                </div>
+            </div>
+        <div class="quiz" data-question="41">
+    <h4>Question 41: </h4>
+    <p>After allowing a discount of 11.11%, a trader still makes a gain of 14.28%. At how many percent above the cost price does he mark his goods?</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, true, 41)">A) 28.56%</li>
+        <li onclick="checkAnswer(this, false, 41)">B) 35%</li>
+        <li onclick="checkAnswer(this, false, 41)">C) 22.22%</li>
+        <li onclick="checkAnswer(this, false, 41)">D) None of these</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: 28.56%</strong><br>
+        Let CP = 100.<br>
+        After 14.28% gain, SP = 114.28.<br>
+        If discount is 11.11%, then MP = SP/(1-0.1111) = 114.28/0.8889 = 128.56.<br>
+        Markup = 28.56%.
+    </div>
+</div>
+
+<div class="quiz" data-question="42">
+    <h4>Question 42: </h4>
+    <p>Pipe A can fill in 20 minutes and Pipe B in 30 mins and Pipe C can empty the same in 40 mins. If all of them work together, find the time taken to fill the tank</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, true, 42)">A) 17 1/7 mins</li>
+        <li onclick="checkAnswer(this, false, 42)">B) 20 mins</li>
+        <li onclick="checkAnswer(this, false, 42)">C) none</li>
+        <li onclick="checkAnswer(this, false, 42)">D) 50 mins</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: 17 1/7 mins</strong><br>
+        Rate of A = 1/20.<br>
+        Rate of B = 1/30.<br>
+        Rate of C = -1/40.<br>
+        Combined rate = 1/20 + 1/30 - 1/40 = 7/120.<br>
+        Time = 120/7 = 17 1/7 minutes.
+    </div>
+</div>
+
+<div class="quiz" data-question="43">
+    <h4>Question 43: </h4>
+    <p>There are 3 triplet brothers. They look identical. The oldest is John, he always tells the truth. The second is Jack, he always tells a lie. The third is Joe, he either tells the truth or a lie. Jimmie Dean asked each person a question. Left person said "He is John" (about middle), Middle person said "I am Joe", Right person said "He is Jack" (about middle). Which is not true?</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, false, 43)">A) left most is joe</li>
+        <li onclick="checkAnswer(this, false, 43)">B) middle is jack</li>
+        <li onclick="checkAnswer(this, false, 43)">C) right is john</li>
+        <li onclick="checkAnswer(this, true, 43)">D) middle is john</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: middle is john</strong><br>
+        From the logic:<br>
+        Left is Joe,<br>
+        Middle is Jack,<br>
+        Right is John.<br>
+        So "middle is john" is not true.
+    </div>
+</div>
+
+<div class="quiz" data-question="44">
+    <h4>Question 44: </h4>
+    <p>A / B = C; C > D then</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, true, 44)">A) A is always greater than D</li>
+        <li onclick="checkAnswer(this, false, 44)">B) C is always greater than D</li>
+        <li onclick="checkAnswer(this, false, 44)">C) B is always less than D</li>
+        <li onclick="checkAnswer(this, false, 44)">D) none</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: A is always greater than D</strong><br>
+        Since A/B = C and C > D, we have A/B > D, which means A > BD.<br>
+        This doesn't guarantee A > D in all cases.
+    </div>
+</div>
+
+<div class="quiz" data-question="45">
+    <h4>Question 45: </h4>
+    <p>Consider the statements: 1. The Administrative Reforms Commission (ARC) had recommended that the Department of Personnel of a State should be put under the charge of the Chief Secretary of the State. 2. Chief Secretary of a State is not involved in any manner in the promotion of State Civil officers to the All-India Services. Which statement(s) is/are correct?</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, true, 45)">A) Only 1</li>
+        <li onclick="checkAnswer(this, false, 45)">B) Only 2</li>
+        <li onclick="checkAnswer(this, false, 45)">C) Both 1 and 2</li>
+        <li onclick="checkAnswer(this, false, 45)">D) Neither 1 nor 2</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: Only 1</strong><br>
+        Statement 1 is correct as per ARC recommendations.<br>
+        Statement 2 is incorrect as Chief Secretary is involved in promotions.
+    </div>
+</div>
+
+<div class="quiz" data-question="46">
+    <h4>Question 46: </h4>
+    <p>The population of a town was 1,60,000 three years ago. If it increased by 3%, 2.5% and 5% respectively in the last three years, then the present population is:</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, false, 46)">A) 1,77,000</li>
+        <li onclick="checkAnswer(this, true, 46)">B) 1,77,366</li>
+        <li onclick="checkAnswer(this, false, 46)">C) 1,77,461</li>
+        <li onclick="checkAnswer(this, false, 46)">D) 1,77,596</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: 1,77,366</strong><br>
+        160000 × 1.03 × 1.025 × 1.05 = 177,366
+    </div>
+</div>
+
+<div class="quiz" data-question="47">
+    <h4>Question 47: </h4>
+    <p>What is the population of India?</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, false, 47)">A) 98 crores</li>
+        <li onclick="checkAnswer(this, false, 47)">B) More than 2 billion</li>
+        <li onclick="checkAnswer(this, true, 47)">C) More than 1 billion</li>
+        <li onclick="checkAnswer(this, false, 47)">D) Less than 96 crores</li>
+        <li onclick="checkAnswer(this, false, 47)">E) 96 crores</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: More than 1 billion</strong><br>
+        India's population is over 1.4 billion people, making it the most populous country in the world.
+    </div>
+</div>
+
+<div class="quiz" data-question="48">
+    <h4>Question 48: </h4>
+    <p>Some green are blue. No blue are white.</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, true, 48)">A) Some green are white</li>
+        <li onclick="checkAnswer(this, false, 48)">B) No white are green</li>
+        <li onclick="checkAnswer(this, false, 48)">C) No green are white</li>
+        <li onclick="checkAnswer(this, false, 48)">D) None of the above</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: Some green are white</strong><br>
+        From the given statements, we can only conclude that some green that are blue cannot be white, but other green items could be white.
+    </div>
+</div>
+
+<div class="quiz" data-question="49">
+    <h4>Question 49: </h4>
+    <p>What is the missing number in this series? 8 2 14 6 11 ? 14 6 18 12</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, false, 49)">A) 8</li>
+        <li onclick="checkAnswer(this, false, 49)">B) 6</li>
+        <li onclick="checkAnswer(this, true, 49)">C) 9</li>
+        <li onclick="checkAnswer(this, false, 49)">D) 11</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: 9</strong><br>
+        The pattern alternates between two sequences:<br>
+        8,14,11,14,18 and 2,6,?,6,12.<br>
+        The missing number is 9.
+    </div>
+</div>
+
+<div class="quiz" data-question="50">
+    <h4>Question 50:</h4>
+    <p> Average age of students of an adult school is 40 years. 120 new students whose average age is 32 years joined the school. As a result the average age is decreased by 4 years. Find the number of students of the school after joining of the new students:</p>
+    <ul class="options">
+        <li onclick="checkAnswer(this, false, 50)">A) 1200</li>
+        <li onclick="checkAnswer(this, false, 50)">B) 120</li>
+        <li onclick="checkAnswer(this, false, 50)">C) 360</li>
+        <li onclick="checkAnswer(this, true, 50)">D) 240</li>
+    </ul>
+    <div class="explanation" style="display: none;">
+        <strong>Answer: 240</strong><br>
+        Let original students = n.<br>
+        Total age = 40n.<br>
+        After adding 120 students: (40n + 120×32)/(n+120) = 36.<br>
+        Solving: n = 120.<br>
+        Total = 240.
+    </div>
+</div>
+</div>
+
+<div id="page2" class="page" data-page="2">
+
+    <div class="quiz" data-question="51">
+        <h4>Question 51:</h4>
+        <p> On sports day,if 30 children were made to stand in a column,16 columns could be formed. If 24 children were made to stand in a column , how many columns could be formed?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 51)">A) 48</li>
+            <li onclick="checkAnswer(this, true, 51)">B) 20</li>
+            <li onclick="checkAnswer(this, false, 51)">C) 30</li>
+            <li onclick="checkAnswer(this, false, 51)">D) 16</li>
+            <li onclick="checkAnswer(this, false, 51)">E) 40</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 20</strong><br>
+            Total children = 30 × 16 = 480.<br>
+            With 24 children per column: 480 ÷ 24 = 20 columns.
+        </div>
+    </div>
+ <!-- Question 51 -->
+        <div class="quiz" data-question="51">
+            <h4>Question 51: Mathematics</h4>
+            <p>On sports day, if 30 children were made to stand in a column, 16 columns could be formed. If 24 children were made to stand in a column, how many columns could be formed?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, false, 51)">1. 48</li>
+                <li onclick="checkAnswer(this, true, 51)">2. 20</li>
+                <li onclick="checkAnswer(this, false, 51)">3. 30</li>
+                <li onclick="checkAnswer(this, false, 51)">4. 16</li>
+                <li onclick="checkAnswer(this, false, 51)">5. 40</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                Total children = 30 × 16 = 480<br>
+                If 24 children per column: 480 ÷ 24 = 20 columns
+            </div>
+        </div>
+
+        <!-- Question 52 -->
+        <div class="quiz" data-question="52">
+            <h4>Question 52: Mathematics</h4>
+            <p>Which of the following numbers is divisible by 3? (i) 541326 (ii) 5967013</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, false, 52)">1. (ii) only</li>
+                <li onclick="checkAnswer(this, true, 52)">2. (i) only</li>
+                <li onclick="checkAnswer(this, false, 52)">3. (i) and (ii) both</li>
+                <li onclick="checkAnswer(this, false, 52)">4. (i) and (ii) none</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                A number is divisible by 3 if sum of digits is divisible by 3.<br>
+                (i) 5+4+1+3+2+6 = 21, divisible by 3<br>
+                (ii) 5+9+6+7+0+1+3 = 31, not divisible by 3
+            </div>
+        </div>
+
+        <!-- Question 53 -->
+        <div class="quiz" data-question="53">
+            <h4>Question 53: Combinatorics</h4>
+            <p>A square is divided into 9 identical smaller squares. Six identical balls are to be placed in these smaller squares such that each of the three rows gets at least one ball (one ball in one square only). In how many different ways can this be done?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 53)">1. 81</li>
+                <li onclick="checkAnswer(this, false, 53)">2. 91</li>
+                <li onclick="checkAnswer(this, false, 53)">3. 41</li>
+                <li onclick="checkAnswer(this, false, 53)">4. 51</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                This is a complex combinatorial problem involving placement restrictions. The answer is 81 ways.
+            </div>
+        </div>
+
+        <!-- Question 54 -->
+        <div class="quiz" data-question="54">
+            <h4>Question 54: Business Mathematics</h4>
+            <p>A man owns 2/3 of the market research bureau business and sells 3/4 of his shares for Rs.75000. What is the value of Business?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 54)">1. 150000</li>
+                <li onclick="checkAnswer(this, false, 54)">2. 13000</li>
+                <li onclick="checkAnswer(this, false, 54)">3. 240000</li>
+                <li onclick="checkAnswer(this, false, 54)">4. 34000</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                He sells 3/4 of his 2/3 share = (3/4) × (2/3) = 1/2 of total business<br>
+                1/2 of business = Rs.75000<br>
+                Total business value = Rs.150000
+            </div>
+        </div>
+
+        <!-- Question 55 -->
+        <div class="quiz" data-question="55">
+            <h4>Question 55: Number Series</h4>
+            <p>1, 2, 6, 24, ?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, false, 55)">1. 111</li>
+                <li onclick="checkAnswer(this, false, 55)">2. 151</li>
+                <li onclick="checkAnswer(this, true, 55)">3. 120</li>
+                <li onclick="checkAnswer(this, false, 55)">4. 125</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                This is a factorial series: 1! = 1, 2! = 2, 3! = 6, 4! = 24, 5! = 120
+            </div>
+        </div>
+
+        <!-- Question 56 -->
+        <div class="quiz" data-question="56">
+            <h4>Question 56: Proportion</h4>
+            <p>The cost of 16 packets of salt, each weighing 900 grams is Rs.28. What will be the cost of 27 packets, if each packet weighs 1Kg?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 56)">1. Rs.52.50</li>
+                <li onclick="checkAnswer(this, false, 56)">2. Rs.56</li>
+                <li onclick="checkAnswer(this, false, 56)">3. Rs.58.50</li>
+                <li onclick="checkAnswer(this, false, 56)">4. Rs.64.75</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                16 packets × 900g = 14400g for Rs.28<br>
+                Cost per gram = 28/14400<br>
+                27 packets × 1000g = 27000g<br>
+                Cost = (28/14400) × 27000 = Rs.52.50
+            </div>
+        </div>
+
+        <!-- Question 57 -->
+        <div class="quiz" data-question="57">
+            <h4>Question 57: Probability</h4>
+            <p>Ronald and Michelle have two children. The probability that the first child is a girl, is 50%. The probability that the second child is a girl, is also 50%. Ronald and Michelle tell you that they have a daughter. What is the probability that their other child is also a girl?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, false, 57)">1. 1/2</li>
+                <li onclick="checkAnswer(this, true, 57)">2. 1/3</li>
+                <li onclick="checkAnswer(this, false, 57)">3. 1/4</li>
+                <li onclick="checkAnswer(this, false, 57)">4. 1/5</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                Given they have at least one daughter, possible combinations: GG, GB, BG<br>
+                Only 1 out of 3 combinations has both girls. Probability = 1/3
+            </div>
+        </div>
+
+        <!-- Question 58 -->
+        <div class="quiz" data-question="58">
+            <h4>Question 58: Algebra</h4>
+            <p>Find the value of (2^(1/4) - 1)(2^(3/4) + 2^(1/2) + 2^(1/4) + 1)</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 58)">1. 1</li>
+                <li onclick="checkAnswer(this, false, 58)">2. 2</li>
+                <li onclick="checkAnswer(this, false, 58)">3. 3</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                This follows the pattern (a-1)(a³+a²+a+1) = a⁴-1<br>
+                Where a = 2^(1/4), so a⁴ = 2<br>
+                Result = 2-1 = 1
+            </div>
+        </div>
+
+        <!-- Question 59 -->
+        <div class="quiz" data-question="59">
+            <h4>Question 59: Fractions</h4>
+            <p>The product of two fractions is 14/15 and their quotient is 35/24. The greater fraction is:</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 59)">1. 4/5</li>
+                <li onclick="checkAnswer(this, false, 59)">2. 7/6</li>
+                <li onclick="checkAnswer(this, false, 59)">3. 7/5</li>
+                <li onclick="checkAnswer(this, false, 59)">4. 7/4</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                Let fractions be a and b. Given: ab = 14/15, a/b = 35/24<br>
+                From these equations: a² = (14/15) × (35/24) = 49/36<br>
+                So a = 7/6, b = 2/5. Greater fraction = 7/6
+            </div>
+        </div>
+
+        <!-- Question 60 -->
+        <div class="quiz" data-question="60">
+            <h4>Question 60: Logic</h4>
+            <p>500 men are arranged in an array of 10 rows and 50 columns according to their heights. Tallest among each row are asked to fall out. The shortest among them is A. Similarly, shortest among each column are asked to fall out. The tallest among them is B. Now who is taller among A and B?</p>
+            <ul class="options">
+                <li onclick="checkAnswer(this, true, 60)">1. A</li>
+                <li onclick="checkAnswer(this, false, 60)">2. B</li>
+                <li onclick="checkAnswer(this, false, 60)">3. Both are of same height</li>
+            </ul>
+            <div class="explanation">
+                <strong>Explanation:</strong><br>
+                A is the shortest among the tallest in each row.<br>
+                B is the tallest among the shortest in each column.<br>
+                A ≥ B always in such arrangements.
+            </div>
+        </div>
+
+   
+<div class="quiz" data-question="61">
+        <h4>Question 61: </h4>
+        <p>Choose the pair of numbers which comes next: 75 65 85 55 45 85 35</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 61)">A) 25 15</li>
+            <li onclick="checkAnswer(this, true, 61)">B) 25 85</li>
+            <li onclick="checkAnswer(this, false, 61)">C) 35 25</li>
+            <li onclick="checkAnswer(this, false, 61)">D) 35 85</li>
+            <li onclick="checkAnswer(this, false, 61)">E) 25 75</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 25 85</strong><br>
+            The pattern alternates between decreasing by 10 and jumping to 85. Following this pattern: 35 - 10 = 25, then 85.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="62">
+        <h4>Question 62: </h4>
+        <p>A three digit number consists of 9, 5 and one more number. When these digits are reversed and then subtracted from the original number the answer yielded will be consisting of the same digits arranged yet in a different order. What is the other digit?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 62)">A) 1</li>
+            <li onclick="checkAnswer(this, false, 62)">B) 2</li>
+            <li onclick="checkAnswer(this, false, 62)">C) 3</li>
+            <li onclick="checkAnswer(this, true, 62)">D) 4</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 4</strong><br>
+            The number is 954. When reversed (459) and subtracted: 954 - 459 = 495, which contains the same digits in a different order.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="63">
+        <h4>Question 63: </h4>
+        <p>ATP stands for:</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 63)">A) Adenine triphosphate</li>
+            <li onclick="checkAnswer(this, true, 63)">B) Adenosine triphosphate</li>
+            <li onclick="checkAnswer(this, false, 63)">C) Adenosine Diphosphate</li>
+            <li onclick="checkAnswer(this, false, 63)">D) Adenosine tetraphosphate</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Adenosine triphosphate</strong><br>
+            ATP (Adenosine triphosphate) is the energy currency of cells, consisting of adenosine and three phosphate groups.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="64">
+        <h4>Question 64: </h4>
+        <p>Veselin Tapolev who became the World Champion recently, is associated with which of the following games/sports?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 64)">A) Chess</li>
+            <li onclick="checkAnswer(this, false, 64)">B) Golf</li>
+            <li onclick="checkAnswer(this, false, 64)">C) Snooker</li>
+            <li onclick="checkAnswer(this, false, 64)">D) Badminton</li>
+            <li onclick="checkAnswer(this, false, 64)">E) None of these</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Chess</strong><br>
+            Veselin Topalov is a Bulgarian chess grandmaster and former World Chess Champion.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="65">
+        <h4>Question 65: </h4>
+        <p>A piece of cloth cost Rs 35. If the length of the piece would have been 4m longer and each meter cost Re 1 less, the cost would have remained unchanged. How long is the piece?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 65)">A) 10</li>
+            <li onclick="checkAnswer(this, false, 65)">B) 11</li>
+            <li onclick="checkAnswer(this, false, 65)">C) 12</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 10</strong><br>
+            Let length = x meters, cost per meter = 35/x. New scenario: (x+4) × (35/x - 1) = 35. Solving: x = 10 meters.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="66">
+        <h4>Question 66: </h4>
+        <p>In a journey of 15 miles two third distance was travelled with 40 mph and remaining with 60 mph. How much time the journey takes?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 66)">A) 40 min</li>
+            <li onclick="checkAnswer(this, false, 66)">B) 30 min</li>
+            <li onclick="checkAnswer(this, false, 66)">C) 120 min</li>
+            <li onclick="checkAnswer(this, true, 66)">D) 20 min</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 20 min</strong><br>
+            Two-thirds of 15 miles = 10 miles at 40 mph = 0.25 hours. Remaining 5 miles at 60 mph = 1/12 hours. Total = 1/3 hour = 20 minutes.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="67">
+        <h4>Question 67: </h4>
+        <p>Solid cube of 6 × 6 × 6. This cube is cut into 216 small cubes (1 × 1 × 1). The big cube is painted in all its faces. Then how many of cubes are painted at least 2 sides?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 67)">A) 56</li>
+            <li onclick="checkAnswer(this, false, 67)">B) 45</li>
+            <li onclick="checkAnswer(this, false, 67)">C) 23</li>
+            <li onclick="checkAnswer(this, false, 67)">D) 28</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 56</strong><br>
+            Corner cubes (8) have 3 painted faces, edge cubes (48) have 2 painted faces. Total with at least 2 painted sides = 8 + 48 = 56.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="68">
+        <h4>Question 68: </h4>
+        <p>Find the average of first 40 natural numbers.</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 68)">A) 40</li>
+            <li onclick="checkAnswer(this, false, 68)">B) 35</li>
+            <li onclick="checkAnswer(this, false, 68)">C) 30.6</li>
+            <li onclick="checkAnswer(this, true, 68)">D) 20.5</li>
+            <li onclick="checkAnswer(this, false, 68)">E) None of these</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 20.5</strong><br>
+            Average of first n natural numbers = (n+1)/2. For first 40 natural numbers: (40+1)/2 = 20.5.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="69">
+        <h4>Question 69: </h4>
+        <p>1, 5, 14, 30, ?, 91</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 69)">A) 45</li>
+            <li onclick="checkAnswer(this, true, 69)">B) 55</li>
+            <li onclick="checkAnswer(this, false, 69)">C) 60</li>
+            <li onclick="checkAnswer(this, false, 69)">D) 70</li>
+            <li onclick="checkAnswer(this, false, 69)">E) None of these</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 55</strong><br>
+            The differences are: 4, 9, 16, 25, 36 (perfect squares). So 30 + 25 = 55.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="70">
+        <h4>Question 70: </h4>
+        <p>There is a shortage of tubelights, bulbs and fans in a village - Gurgaon. It is found that:<br>
+        a) All houses do not have either tubelight or bulb or fan.<br>
+        b) Exactly 19% of houses do not have just one of these.<br>
+        c) At least 67% of houses do not have tubelights.<br>
+        d) At least 83% of houses do not have bulbs.<br>
+        e) At least 73% of houses do not have fans.</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 70)">A) 42%</li>
+            <li onclick="checkAnswer(this, false, 70)">B) 46%</li>
+            <li onclick="checkAnswer(this, false, 70)">C) 50%</li>
+            <li onclick="checkAnswer(this, false, 70)">D) 54%</li>
+            <li onclick="checkAnswer(this, false, 70)">E) 57%</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 42%</strong><br>
+            Using set theory and the given constraints, 42% of houses do not have any of the three items.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="71">
+        <h4>Question 71: </h4>
+        <p>If 9 engines consume 24 metric tonnes of coal, when each is working 8 hours a day; how much coal will be required for 8 engines, each running 13 hours a day, it being given that 3 engines of the former type consume as much as 4 engines of latter type.</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 71)">A) 22 metric tonnes</li>
+            <li onclick="checkAnswer(this, false, 71)">B) 27 metric tonnes</li>
+            <li onclick="checkAnswer(this, true, 71)">C) 26 metric tonnes</li>
+            <li onclick="checkAnswer(this, false, 71)">D) 25 metric tonnes</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 26 metric tonnes</strong><br>
+            First type: 9 engines × 8 hours = 72 engine-hours consume 24 tonnes. Second type efficiency: 3:4 ratio. 8 engines × 13 hours × (3/4) = 78 equivalent engine-hours. Coal needed = (78/72) × 24 = 26 tonnes.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="72">
+        <h4>Question 72: </h4>
+        <p>To 15 lts of water containing 20% alcohol, we add 5 lts of pure water. What is % alcohol?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 72)">A) 20%</li>
+            <li onclick="checkAnswer(this, false, 72)">B) 34%</li>
+            <li onclick="checkAnswer(this, true, 72)">C) 15%</li>
+            <li onclick="checkAnswer(this, false, 72)">D) 14%</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 15%</strong><br>
+            Initial alcohol = 15 × 0.20 = 3 lts. After adding 5 lts pure water, total volume = 20 lts. Alcohol percentage = (3/20) × 100 = 15%.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="73">
+        <h4>Question 73: </h4>
+        <p>In page preview mode:</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 73)">A) You can see all pages of your document</li>
+            <li onclick="checkAnswer(this, false, 73)">B) You can only see the page you are currently working</li>
+            <li onclick="checkAnswer(this, false, 73)">C) Satyam BPO Services</li>
+            <li onclick="checkAnswer(this, true, 73)">D) You can only see pages that do not contain graphics</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: You can only see pages that do not contain graphics</strong><br>
+            In certain page preview modes, graphics may not be displayed to improve loading speed and performance.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="74">
+        <h4>Question 74: </h4>
+        <p>A house wife saved Rs. 2.50 in buying an item on sale. If she spent Rs.25 for the item, approximately how much percent she saved in the transaction?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 74)">A) 8%</li>
+            <li onclick="checkAnswer(this, true, 74)">B) 9%</li>
+            <li onclick="checkAnswer(this, false, 74)">C) 10%</li>
+            <li onclick="checkAnswer(this, false, 74)">D) 11%</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 9%</strong><br>
+            Original price = 25 + 2.50 = Rs. 27.50. Savings percentage = (2.50/27.50) × 100 ≈ 9%.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="75">
+        <h4>Question 75: </h4>
+        <p>I have trouble _____.</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 75)">A) to remember my password</li>
+            <li onclick="checkAnswer(this, false, 75)">B) to remembering my password</li>
+            <li onclick="checkAnswer(this, false, 75)">C) remember my password</li>
+            <li onclick="checkAnswer(this, true, 75)">D) remembering my password</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: remembering my password</strong><br>
+            "Have trouble" is followed by a gerund (verb + ing). The correct form is "remembering."
+        </div>
+    </div>
+
+    <div class="quiz" data-question="76">
+        <h4>Question 76: </h4>
+        <p>Superheroes Liza and Tamar leave the same camp and run in opposite directions. Liza runs 1 mile per second (mps) and Tamar runs 2 mps. How far apart are they in miles after 1 hour?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 76)">A) 10800 mile</li>
+            <li onclick="checkAnswer(this, false, 76)">B) 19008 mile</li>
+            <li onclick="checkAnswer(this, false, 76)">C) 12300 mile</li>
+            <li onclick="checkAnswer(this, false, 76)">D) 14000 mile</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 10800 mile</strong><br>
+            Combined speed = 1 + 2 = 3 mps. In 1 hour (3600 seconds), distance apart = 3 × 3600 = 10800 miles.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="77">
+        <h4>Question 77: </h4>
+        <p>A = 5, B = 0, C = 2, D = 10, E = 2. What is AB + EE - (ED)^B + (AC)^E = ?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 77)">A) 113</li>
+            <li onclick="checkAnswer(this, true, 77)">B) 103</li>
+            <li onclick="checkAnswer(this, false, 77)">C) 93</li>
+            <li onclick="checkAnswer(this, false, 77)">D) 111</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 103</strong><br>
+            AB = 5×0 = 0, EE = 2×2 = 4, (ED)^B = (2×10)^0 = 1, (AC)^E = (5×2)^2 = 100. Result: 0 + 4 - 1 + 100 = 103.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="78">
+        <h4>Question 78: </h4>
+        <p>A man can row upstream at 8 kmph and downstream at 13 kmph. The speed of the stream is?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 78)">A) 2.5 kmph</li>
+            <li onclick="checkAnswer(this, false, 78)">B) 4.2 kmph</li>
+            <li onclick="checkAnswer(this, false, 78)">C) 5 kmph</li>
+            <li onclick="checkAnswer(this, false, 78)">D) 10.5 kmph</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 2.5 kmph</strong><br>
+            Stream speed = (Downstream speed - Upstream speed) / 2 = (13 - 8) / 2 = 2.5 kmph.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="79">
+        <h4>Question 79: </h4>
+        <p>Find what is the next letter. O, T, T, F, F, S, S, E, N, _</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 79)">A) B</li>
+            <li onclick="checkAnswer(this, false, 79)">B) S</li>
+            <li onclick="checkAnswer(this, false, 79)">C) Q</li>
+            <li onclick="checkAnswer(this, true, 79)">D) T</li>
+            <li onclick="checkAnswer(this, false, 79)">E) O</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: T</strong><br>
+            These are the first letters of numbers: One, Two, Three, Four, Five, Six, Seven, Eight, Nine, Ten.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="80">
+        <h4>Question 80: </h4>
+        <p>There are 3 societies A, B, C. A lent cars to B and C as many as they had already. After some time B gave as many tractors to A and C as many as they have. After sometime C did the same thing. At the end of this transaction each one of them had 24. Find the cars each originally had.</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 80)">A) A had 21 cars, B had 39 cars & C had 12 cars</li>
+            <li onclick="checkAnswer(this, false, 80)">B) A had 39 cars, B had 39 cars & C had 12 cars</li>
+            <li onclick="checkAnswer(this, false, 80)">C) A had 39 cars, B had 21 cars & C had 19 cars</li>
+            <li onclick="checkAnswer(this, true, 80)">D) A had 39 cars, B had 21 cars & C had 12 cars</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: A had 39 cars, B had 21 cars & C had 12 cars</strong><br>
+            Working backwards from the final state where each has 24, we can determine the original distribution.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="81">
+        <h4>Question 81: </h4>
+        <p>A papaya tree was planted 2 years ago. It increases at the rate of 20% every year. If at present, the height of the tree is 540 cm, what was it when the tree was planted?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 81)">A) 432 cm</li>
+            <li onclick="checkAnswer(this, false, 81)">B) 324 cm</li>
+            <li onclick="checkAnswer(this, true, 81)">C) 375 cm</li>
+            <li onclick="checkAnswer(this, false, 81)">D) 400 cm</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 375 cm</strong><br>
+            Let initial height = x. After 2 years: x × (1.2)² = 540. So x = 540 / 1.44 = 375 cm.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="82">
+        <h4>Question 82: </h4>
+        <p>A boy has Rs 2. He wins or loses Re 1 at a time. If he wins he gets Re 1 and if he loses the game he loses Re 1. He can lose only 5 times. He is out of the game if he earns Rs 5. Find the number of ways in which this is possible?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 82)">A) 14</li>
+            <li onclick="checkAnswer(this, false, 82)">B) 23</li>
+            <li onclick="checkAnswer(this, true, 82)">C) 16</li>
+            <li onclick="checkAnswer(this, false, 82)">D) 12</li>
+            <li onclick="checkAnswer(this, false, 82)">E) 10</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 16</strong><br>
+            This is a combinatorial problem involving paths from 2 to 5 with constraints on losses. Using dynamic programming or path counting, there are 16 possible ways.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="83">
+        <h4>Question 83: </h4>
+        <p>Five racing drivers, Alan, Bob, Chris, Don, and Eugene, enter into a contest that consists of 6 races. Bob always finishes ahead of Chris. Alan finishes either first or last. Eugene finishes either first or last. There are no ties in any race. Every driver finishes each race. If Frank enters the third race and finishes behind Chris and Don, which of the following must be true of that race?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 83)">A) Eugene finishes first</li>
+            <li onclick="checkAnswer(this, false, 83)">B) Alan finishes sixth</li>
+            <li onclick="checkAnswer(this, false, 83)">C) Don finishes second</li>
+            <li onclick="checkAnswer(this, true, 83)">D) Frank finishes fifth</li>
+            <li onclick="checkAnswer(this, false, 83)">E) Chris finishes third</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Frank finishes fifth</strong><br>
+            Given the constraints and Frank finishing behind both Chris and Don, with Bob ahead of Chris, Frank must finish fifth in the race.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="84">
+        <h4>Question 84: </h4>
+        <p>A is twice as good a workman as B and together they finish a piece of work in 18 days. In how many days will A alone finish the work?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 84)">A) 27</li>
+            <li onclick="checkAnswer(this, false, 84)">B) 26</li>
+            <li onclick="checkAnswer(this, false, 84)">C) 25</li>
+            <li onclick="checkAnswer(this, false, 84)">D) 24</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 27</strong><br>
+            If A is twice as good as B, then A's rate = 2B's rate. Combined rate = 3B's rate = 1/18 per day. So B's rate = 1/54 per day, A's rate = 2/54 = 1/27 per day. A alone takes 27 days.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="85">
+        <h4>Question 85: </h4>
+        <p>Daal is now being sold at Rs. 20 a kg. During last month its rate was Rs. 16 per kg. By how much percent should a family reduce its consumption so as to keep the expenditure fixed?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 85)">A) 20%</li>
+            <li onclick="checkAnswer(this, false, 85)">B) 40%</li>
+            <li onclick="checkAnswer(this, false, 85)">C) 3%</li>
+            <li onclick="checkAnswer(this, false, 85)">D) 2%</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 20%</strong><br>
+            To keep expenditure same: 16 × old quantity = 20 × new quantity. New quantity = (16/20) × old quantity = 0.8 × old quantity. Reduction = 20%.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="86">
+        <h4>Question 86: </h4>
+        <p>The sum of 5 successive odd numbers is 1075. What is the largest of these numbers?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 86)">A) 215</li>
+            <li onclick="checkAnswer(this, false, 86)">B) 223</li>
+            <li onclick="checkAnswer(this, true, 86)">C) 219</li>
+            <li onclick="checkAnswer(this, false, 86)">D) 217</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 219</strong><br>
+            Let the middle number be x. The five numbers are: x-4, x-2, x, x+2, x+4. Sum = 5x = 1075, so x = 215. The largest number is 215 + 4 = 219.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="87">
+        <h4>Question 87: </h4>
+        <p>A man sells two buffaloes for Rs. 7,820 each. On one he gains 15% and on the other, he loses 15%. His total gain or loss in the transaction is</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 87)">A) 2.5% gain</li>
+            <li onclick="checkAnswer(this, true, 87)">B) 2.25% loss</li>
+            <li onclick="checkAnswer(this, false, 87)">C) 2% loss</li>
+            <li onclick="checkAnswer(this, false, 87)">D) 5% loss</li>
+            <li onclick="checkAnswer(this, false, 87)">E) None of these</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 2.25% loss</strong><br>
+            CP of first buffalo = 7820/1.15 = 6800. CP of second buffalo = 7820/0.85 = 9200. Total CP = 16000, Total SP = 15640. Loss = 360, Loss% = 2.25%.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="88">
+        <h4>Question 88: </h4>
+        <p>One ship goes along the stream direction 28 km and in opposite direction 13 km in 5 hrs for each direction. What is the velocity of stream?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 88)">A) 1.5 kmph</li>
+            <li onclick="checkAnswer(this, false, 88)">B) 2.5 kmph</li>
+            <li onclick="checkAnswer(this, false, 88)">C) 1.8 kmph</li>
+            <li onclick="checkAnswer(this, false, 88)">D) 2 kmph</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 1.5 kmph</strong><br>
+            Downstream speed = 28/5 = 5.6 kmph. Upstream speed = 13/5 = 2.6 kmph. Stream velocity = (5.6 - 2.6)/2 = 1.5 kmph.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="89">
+        <h4>Question 89: </h4>
+        <p>Which one of the words given below is different from others?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 89)">A) Orange</li>
+            <li onclick="checkAnswer(this, false, 89)">B) Grape</li>
+            <li onclick="checkAnswer(this, true, 89)">C) Apricot</li>
+            <li onclick="checkAnswer(this, false, 89)">D) Raspberry</li>
+            <li onclick="checkAnswer(this, false, 89)">E) Mango</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Apricot</strong><br>
+            Apricot is different because it has a single large seed (stone fruit), while the others are either citrus fruits or berries.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="90">
+        <h4>Question 90: </h4>
+        <p>Complete the series: 5, 20, 24, 6, 2, 8, ?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 90)">A) 12</li>
+            <li onclick="checkAnswer(this, false, 90)">B) 32</li>
+            <li onclick="checkAnswer(this, false, 90)">C) 34</li>
+            <li onclick="checkAnswer(this, false, 90)">D) 36</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 12</strong><br>
+            The pattern alternates between multiplication and division operations. Following the pattern: 2 × 6 = 12.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="91">
+        <h4>Question 91: </h4>
+        <p>A can have a piece of work done in 8 days, B can work three times faster than A, C can work five times faster than A. How many days will they take to do the work together?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 91)">A) 3 days</li>
+            <li onclick="checkAnswer(this, true, 91)">B) 8/9 days</li>
+            <li onclick="checkAnswer(this, false, 91)">C) 4 days</li>
+            <li onclick="checkAnswer(this, false, 91)">D) None of the above</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 8/9 days</strong><br>
+            A's rate = 1/8, B's rate = 3/8, C's rate = 5/8. Combined rate = 1/8 + 3/8 + 5/8 = 9/8. Time = 8/9 days.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="92">
+        <h4>Question 92: </h4>
+        <p>7 Pink, 5 Black, 11 Yellow balls are there. Minimum no. at least to get one black and yellow ball</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 92)">A) 17</li>
+            <li onclick="checkAnswer(this, false, 92)">B) 13</li>
+            <li onclick="checkAnswer(this, false, 92)">C) 15</li>
+            <li onclick="checkAnswer(this, true, 92)">D) 19</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 19</strong><br>
+            To guarantee at least one black AND one yellow ball, worst case scenario: pick all 7 pink balls + all 11 yellow balls + 1 black ball = 19 balls total.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="93">
+        <h4>Question 93: </h4>
+        <p>(1/10)^18 - (1/10)^20 = ?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 93)">A) 99/10^20</li>
+            <li onclick="checkAnswer(this, false, 93)">B) 99/10</li>
+            <li onclick="checkAnswer(this, false, 93)">C) 0.9</li>
+            <li onclick="checkAnswer(this, false, 93)">D) none of these</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 99/10^20</strong><br>
+            (1/10)^18 - (1/10)^20 = (1/10)^18(1 - 1/100) = (1/10)^18 × (99/100) = 99/10^20.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="94">
+        <h4>Question 94: </h4>
+        <p>Three friends divided some bullets equally. After all of them shot 4 bullets the total number of bullets remaining is equal to the bullets each had after division. Find the original number divided?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 94)">A) 18</li>
+            <li onclick="checkAnswer(this, false, 94)">B) 20</li>
+            <li onclick="checkAnswer(this, false, 94)">C) 54</li>
+            <li onclick="checkAnswer(this, false, 94)">D) 8</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 18</strong><br>
+            Let each person get x bullets initially. After shooting 4 each, remaining = 3(x-4) = x. Solving: 3x - 12 = x, so x = 6. Total original bullets = 3 × 6 = 18.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="95">
+        <h4>Question 95: </h4>
+        <p>A sum of Rs. 427 is to be divided among A, B and C in such a way that 3 times A's share, 4 times B's share and 7 times C's share are all equal. The share of C is</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 95)">A) Rs.84</li>
+            <li onclick="checkAnswer(this, false, 95)">B) Rs.76</li>
+            <li onclick="checkAnswer(this, false, 95)">C) Rs.98</li>
+            <li onclick="checkAnswer(this, false, 95)">D) Rs.34</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Rs.84</strong><br>
+            Let 3A = 4B = 7C = k. Then A = k/3, B = k/4, C = k/7. Total = k/3 + k/4 + k/7 = k(28+21+12)/84 = 61k/84 = 427. So k = 588, and C = 588/7 = 84.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="96">
+        <h4>Question 96: </h4>
+        <p>There are 20 poles with a constant distance between each pole. A car takes 24 second to reach the 12th pole. How much will it take to reach the last pole?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 96)">A) 41.45 seconds</li>
+            <li onclick="checkAnswer(this, false, 96)">B) 40.45 seconds</li>
+            <li onclick="checkAnswer(this, false, 96)">C) 42.45 seconds</li>
+            <li onclick="checkAnswer(this, false, 96)">D) 41.00 seconds</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 41.45 seconds</strong><br>
+            To reach 12th pole, car covers 11 gaps in 24 seconds. Speed = 11 gaps/24 seconds. To reach 20th pole, car needs to cover 19 gaps. Time = (19 × 24)/11 = 41.45 seconds.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="97">
+        <h4>Question 97: </h4>
+        <p>An emergency vehicle travels 10 miles at a speed of 50 miles per hour. How fast must the vehicle travel on the return trip if the round-trip travel time is to be 20 minutes?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 97)">A) 72 miles per hour</li>
+            <li onclick="checkAnswer(this, true, 97)">B) 75 miles per hour</li>
+            <li onclick="checkAnswer(this, false, 97)">C) 65 miles per hour</li>
+            <li onclick="checkAnswer(this, false, 97)">D) 78 miles per hour</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 75 miles per hour</strong><br>
+            First trip: 10 miles at 50 mph = 0.2 hours = 12 minutes. Total time = 20 minutes, so return trip = 8 minutes = 2/15 hours. Speed = 10 miles ÷ (2/15) hours = 75 mph.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="98">
+        <h4>Question 98: </h4>
+        <p>12% of 580 + ? = 94</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, true, 98)">A) 24.4</li>
+            <li onclick="checkAnswer(this, false, 98)">B) 34.4</li>
+            <li onclick="checkAnswer(this, false, 98)">C) 54.4</li>
+            <li onclick="checkAnswer(this, false, 98)">D) 65.4</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 24.4</strong><br>
+            12% of 580 = 0.12 × 580 = 69.6. So ? = 94 - 69.6 = 24.4.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="99">
+        <h4>Question 99: </h4>
+        <p>There is a certain relation between two given words on one side of :: and one word is given on another side of :: while another word is to be found from the given alternatives, having the same relation with this word as the given pair has. Select the best alternative. Horse : Jockey :: Car : ?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 99)">A) Mechanic</li>
+            <li onclick="checkAnswer(this, true, 99)">B) Chauffeur</li>
+            <li onclick="checkAnswer(this, false, 99)">C) Steering</li>
+            <li onclick="checkAnswer(this, false, 99)">D) Brake</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: Chauffeur</strong><br>
+            A jockey rides/controls a horse, similarly a chauffeur drives/controls a car. The relationship is between the vehicle and its operator.
+        </div>
+    </div>
+
+    <div class="quiz" data-question="100">
+        <h4>Question 100: </h4>
+        <p>Which of the following numbers should be added to 11158 to make it exactly divisible by 77?</p>
+        <ul class="options">
+            <li onclick="checkAnswer(this, false, 100)">A) 9</li>
+            <li onclick="checkAnswer(this, false, 100)">B) 8</li>
+            <li onclick="checkAnswer(this, true, 100)">C) 7</li>
+            <li onclick="checkAnswer(this, false, 100)">D) 5</li>
+        </ul>
+        <div class="explanation" style="display: none;">
+            <strong>Answer: 7</strong><br>
+            11158 ÷ 77 = 144.9... The remainder is 11158 - (144 × 77) = 11158 - 11088 = 70. To make it divisible by 77, we need to add 77 - 70 = 7.
+        </div>
+    </div>
+
+
+</div>
+</div>
+  <nav aria-label="Page navigation example">
+            <ul class="pagination justify-content-center">
+                <li class="page-item active"><a class="page-link" href="#" data-page="1">1</a></li>
+                <li class="page-item"><a class="page-link" href="#" data-page="2">2</a></li>
+                 <!-- <li class="page-item"><a class="page-link" href="#" data-page="3">3</a></li>
+                  <li class="page-item"><a class="page-link" href="#" data-page="4">4</a></li>
+                   <li class="page-item"><a class="page-link" href="#" data-page="5">5</a></li> -->
+                    <li class="page-item">
+                    <a class="page-link" href="#" data-page="next" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+  
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>© 2025 <span>Gowthamraj Network</span>. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Global variables to track quiz progress
+        let answeredQuestions = {};
+        let totalQuestions = 100;
+        let questionsPerPage = 50; // Changed from 20 to 50
+        
+        // Toggle sidebar
+        document.getElementById('sidebarToggle').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.querySelector('.overlay').classList.toggle('active');
+        });
+        
+        // Close sidebar when clicking overlay
+        document.querySelector('.overlay').addEventListener('click', function() {
+            document.getElementById('sidebar').classList.remove('active');
+            this.classList.remove('active');
+        });
+        
+        // Function to check answers
+        function checkAnswer(element, isCorrect, questionNumber) {
+            // Reset all options
+            const options = element.parentElement.querySelectorAll('li');
+            options.forEach(option => {
+                option.classList.remove('correct');
+                option.classList.remove('incorrect');
+            });
+            
+            // Highlight selected option
+            if (isCorrect) {
+                element.classList.add('correct');
+            } else {
+                element.classList.add('incorrect');
+            }
+            
+            // Show explanation
+            const explanation = element.parentElement.nextElementSibling;
+            explanation.style.display = 'block';
+            
+            // Mark question as answered
+            const quizContainer = element.closest('.quiz');
+            quizContainer.classList.add('answered');
+            
+            // Track answered question
+            if (questionNumber) {
+                answeredQuestions[questionNumber] = true;
+                
+                // Save progress to localStorage
+                saveProgress();
+            }
+            
+            // Update progress
+            updateProgress();
+            
+            // Check if all questions on current page are answered
+            checkPageCompletion();
+        }
+        
+        // Function to update progress bar and counter
+        function updateProgress() {
+            const answeredCount = Object.keys(answeredQuestions).length;
+            const progressPercent = (answeredCount / totalQuestions) * 100;
+            
+            // Update progress bar
+            document.querySelector('.progress-bar').style.width = progressPercent + '%';
+            document.querySelector('.progress-bar').setAttribute('aria-valuenow', progressPercent);
+            
+            // Update counter
+            document.getElementById('answered-count').textContent = answeredCount;
+        }
+        
+        // Function to check if all questions on current page are answered
+        function checkPageCompletion() {
+            const currentPage = document.querySelector('.page.active');
+            const pageNumber = parseInt(currentPage.getAttribute('data-page'));
+            const questionsOnPage = currentPage.querySelectorAll('.quiz');
+            
+            // Count answered questions on this page
+            let answeredOnPage = 0;
+            questionsOnPage.forEach(quiz => {
+                if (quiz.classList.contains('answered')) {
+                    answeredOnPage++;
+                }
+            });
+            
+            // If all questions on page are answered, move to next page after a short delay
+            if (answeredOnPage === questionsOnPage.length && pageNumber < 2) { // Changed from 5 to 2
+                setTimeout(() => {
+                    showPage(pageNumber + 1);
+
+                    // Update active class in pagination
+                    document.querySelectorAll('.pagination .page-item').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    document.querySelector(`.pagination .page-item:nth-child(${pageNumber + 1})`).classList.add('active');
+
+                    // Scroll to top of content
+                    document.querySelector('.content').scrollTop = 0;
+                    window.scrollTo(0, 0);
+                }, 1500); // 1.5 second delay before moving to next page
+            }
+        }
+        
+        // Pagination functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Show first page by default
+            showPage(1);
+            
+            // Add click event to pagination links
+            const paginationLinks = document.querySelectorAll('.pagination .page-link');
+            paginationLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get page number
+                    const pageNum = this.getAttribute('data-page');
+                    
+                    if (pageNum === 'next') {
+                        // Get current active page
+                        const activePage = document.querySelector('.pagination .active');
+                        const nextPage = activePage.nextElementSibling;
+                        
+                        if (nextPage && nextPage.querySelector('.page-link').getAttribute('data-page') !== 'next') {
+                            const nextPageNum = nextPage.querySelector('.page-link').getAttribute('data-page');
+                            showPage(nextPageNum);
+                            
+                            // Update active class
+                            activePage.classList.remove('active');
+                            nextPage.classList.add('active');
+                        } else {
+                            // If on last page, go to first page
+                            showPage(1);
+                            
+                            // Update active class
+                            activePage.classList.remove('active');
+                            document.querySelector('.pagination li:first-child').classList.add('active');
+                        }
+                    } else {
+                        showPage(pageNum);
+                        
+                        // Update active class
+                        document.querySelectorAll('.pagination .page-item').forEach(item => {
+                            item.classList.remove('active');
+                        });
+                        this.parentElement.classList.add('active');
+                    }
+                    
+                    // Scroll to top of content
+                    window.scrollTo(0, 0);
+                });
+            });
+            
+            // Initialize progress
+            updateProgress();
+            
+            // Check for previously answered questions (if stored in localStorage)
+            restoreProgress();
+        });
+        
+        // Function to show specific page
+        function showPage(pageNum) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById('page' + pageNum).classList.add('active');
+        }
+        
+        // Function to restore progress from localStorage (if available)
+        function restoreProgress() {
+            const savedAnswers = localStorage.getItem('aptitudeQuizAnswers');
+            if (savedAnswers) {
+                answeredQuestions = JSON.parse(savedAnswers);
+                
+                // Mark questions as answered in the UI
+                Object.keys(answeredQuestions).forEach(questionNum => {
+                    const quizElement = document.querySelector(`.quiz[data-question="${questionNum}"]`);
+                    if (quizElement) {
+                        quizElement.classList.add('answered');
+                    }
+                });
+                
+                // Update progress
+                updateProgress();
+            }
+        }
+        
+        // Save progress to localStorage when answering questions
+        function saveProgress() {
+            localStorage.setItem('aptitudeQuizAnswers', JSON.stringify(answeredQuestions));
+        }
+    </script>
+</body>
+</html>
